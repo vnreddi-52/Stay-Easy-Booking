@@ -1,54 +1,166 @@
-# Go to menu
-# create all the tables - 
+# Stay-Easy | Hotel Booking Management System
 
-initialise database() - validate romm cdata and store in room 
-- create guest - insert values
-- create booking - insert booking values 
+A console-based hotel booking management application developed using Python and SQLite3. The system manages room reservations, guest information, booking operations, pricing, cancellations, and hotel reports.
 
-# next test cases for check availability
+## Features
 
-# in booking 
-1. collect guest details - name mobile , email, no of guests
+- **Room Management:** Initializes room records from a CSV file and manages room availability.
+- **Room Availability:** Checks room availability based on room type and booking dates, with alternative room suggestions.
+- **Guest Management:** Stores and retrieves guest information using mobile numbers.
+- **Booking Management:** Creates reservations with guest details, room information, check-in dates, and check-out dates.
+- **Dynamic Pricing:** Calculates room charges based on weekdays, weekends, additional guests, breakfast, and applicable discounts.
+- **Check-in & Check-out:** Manages booking status throughout the guest's stay.
+- **Cancellation & Refunds:** Implements cancellation policies and calculates applicable refund amounts.
+- **Invoice Generation:** Generates text-based invoices containing booking and pricing details.
+- **Guest Stay History:** Retrieves previous bookings associated with a guest.
+- **Hotel Reports:** Provides occupancy and revenue reports.
+- **CSV Export:** Exports booking records into a CSV file.
 
-2. validate all of them
+## Technology Stack
 
-3. collect stay details - room type , check in , check out
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Database | SQLite3 |
+| Data Handling | CSV |
+| Programming Concepts | OOP, Inheritance, Abstraction |
+| Other Concepts | Exception Handling, Input Validation, SQL Queries |
 
-4. validate all of them
+## Project Structure
 
-5. check room availability - function
+```text
+Stay-Easy-Booking/
+│
+├── menu.py                 # Application entry point and menu
+├── main.py                 # Core booking and hotel operations
+├── models.py               # Guest, Booking and Room classes
+├── database_access.py      # SQL queries and database operations
+├── pricing.py              # Pricing, discounts and GST calculations
+├── validations.py          # Input and date validations
+├── exceptions.py           # Custom exception classes
+├── reports.py              # Reporting module
+│
+├── rooms.csv               # Initial room data
+├── stay_easy.db            # SQLite database
+├── bookings_export.csv     # Exported booking records
+├── invoices/               # Generated booking invoices
+├── app.log                 # Validation error log
+│
+└── README.md
+```
 
-6. allocate a room
+## Database Design
 
-7. calculate booking price
-if 4 guests are there then , and its for standard - and available rooms are 3 , then for each room separate booking like guest 1 info should not be used for all of them , or is it fine for my low level projects ??? us ethe same guest info to all the rooms he gets allocated ??
+The application uses SQLite3 with three primary tables:
 
-8. display booking summary
-9. confirm payment
-20. save booking to push booking database
-11. display booking confirmtion msg - booking id 
+**1. ROOM**
+- Room number (Primary Key)
+- Room type
+- Floor
+- Availability status
 
+**2. GUEST**
+- Phone number (Primary Key)
+- Guest name
+- Email address
 
+**3. BOOKING**
+- Booking ID (Primary Key)
+- Guest phone number (Foreign Key)
+- Room number (Foreign Key)
+- Check-in and check-out dates
+- Number of guests
+- Booking status
+- Booking price
+- Cancellation date and cancellation amount
 
-#### available rooms = check_availabilty 
+## Pricing Rules
 
-if available ----- use them 
-else find for alternative_rooms
+The application implements room-specific pricing rules:
 
-now i have list of rooms or no rooms
+| Room Type | Base Price / Night | Maximum Guests |
+|---|---:|---:|
+| Standard | ₹2,500 | 2 |
+| Deluxe | ₹4,000 | 3 |
+| Suite | ₹7,500 | 4 |
 
-1. list of rooms
+Additional pricing rules:
 
-required ko check karna haii , like 5 guests will have 2,2,1
+- Weekend tariff: 20% additional charge on Fridays and Saturdays.
+- Extra guest charge: ₹800 per additional guest for Deluxe and Suite rooms.
+- Standard room breakfast: Optional at ₹350 per guest per night.
+- Long-stay discount: 10% for stays of 7 nights or more.
+- Loyalty discount: 5% for guests with at least 3 completed stays.
+- GST: Calculated according to the room tariff and applicable pricing rules.
 
-create guest object
+## Booking Status
 
-loop through allocated rooms
- and create room objesct
- calculate room price 
- create booking obj
- display booking summary
- ask for user confirmation
- yes - push to database
- no - cancel operation
- 
+Bookings are managed using the following statuses:
+
+- `CONFIRMED`
+- `CHECKED_IN`
+- `CHECKED_OUT`
+- `CANCELLED`
+
+## Installation & Execution
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+
+SQLite3 is included in Python's standard library. No external Python packages are currently required.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/vnreddi-52/Stay-Easy-Booking.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd Stay-Easy-Booking
+```
+
+### 3. Run the application
+
+```bash
+python menu.py
+```
+
+The application initializes the database tables, loads room information from `rooms.csv`, and displays the interactive menu.
+
+## Application Menu
+
+The application provides the following operations:
+
+1. Search Room Availability
+2. Create Booking
+3. Check In
+4. Check Out
+5. Cancel Booking
+6. View Booking Details
+7. Guest Stay History
+8. Occupancy Report
+9. Revenue Report
+10. Export Bookings to CSV
+11. Exit
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Designing object-oriented applications using Python.
+- Applying inheritance and abstraction through room-specific classes.
+- Integrating SQLite databases with Python.
+- Writing SQL queries for CRUD operations and relational data management.
+- Implementing input validation and custom exception handling.
+- Developing business logic for hotel reservations and pricing.
+- Working with CSV files for data initialization and export.
+
+---
+
+**Project:** Stay-Easy Hotel Booking Management System  
+**Author:** Vaishnavi Reddi  
+**GitHub:** https://github.com/vnreddi-52/Stay-Easy-Booking
